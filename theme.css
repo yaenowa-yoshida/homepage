@@ -14,7 +14,7 @@
   --paper-mid: #f5ede8;
   --paper-dark: #ddc8be;
   --accent: #7a3a4a;
-  --accent-gold: #b06070;
+  --accent-gold: #964658; /* 文字色にも使うため AA（4.5:1）を満たす濃さ。旧 #b06070 は 3.8〜4.2:1 */
   --accent-pale: #f0d8d8;
   --sakura-deep: #c0606a;
   --sakura-mid: #e8a0a8;
@@ -47,6 +47,11 @@
   --paper-cool-dark: #c9d6da;
   --ring-cool: rgba(58,100,112,0.14);
   --nav-bg-cool: rgba(250,252,253,0.92);
+  /* UI部品用。フォーカスリングは本文色と同等に濃く、入力欄の枠は背景に対して 3:1 以上 */
+  --focus: #7a3a4a;
+  --field-border: #7d6d71;
+  --danger: #a3262a;
+  --danger-pale: #fbe9e9;
 }
 
 /* ── ライト/ダーク両対応（light-dark() 対応ブラウザのみ。非対応はライト表示のまま） ── */
@@ -60,7 +65,7 @@
     --paper-mid: light-dark(#f5ede8, #1e181d);
     --paper-dark: light-dark(#ddc8be, #3a3037);
     --accent: light-dark(#7a3a4a, #d98a9b);
-    --accent-gold: light-dark(#b06070, #d4919e);
+    --accent-gold: light-dark(#964658, #d4919e);
     --accent-pale: light-dark(#f0d8d8, #3b2a31);
     --sakura-deep: light-dark(#c0606a, #e79aa4);
     --sakura-mid: light-dark(#e8a0a8, #a56671);
@@ -83,6 +88,10 @@
     --paper-cool-dark: light-dark(#c9d6da, #33454a);
     --ring-cool: light-dark(rgba(58,100,112,0.14), rgba(138,180,191,0.18));
     --nav-bg-cool: light-dark(rgba(250,252,253,0.92), rgba(20,23,25,0.88));
+    --focus: light-dark(#7a3a4a, #e79aa4);
+    --field-border: light-dark(#7d6d71, #9d8b90);
+    --danger: light-dark(#a3262a, #ff9d9d);
+    --danger-pale: light-dark(#fbe9e9, #3a2020);
   }
   [data-theme="light"] { color-scheme: light; }
   [data-theme="dark"]  { color-scheme: dark; }
@@ -122,7 +131,7 @@
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-gold);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -140,8 +149,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 0.5px solid var(--paper-dark);
   background: none;
@@ -153,3 +162,152 @@
 .theme-toggle .icon-sun { display: none; }
 [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* ============================================================
+   UI部品（ボタン・入力欄・カード）
+   方針: 操作できるものは一目で分かり、状態は色だけでなく形・枠線・濃淡でも区別する。
+   - タップ領域は 44×44px 以上、文字は 16px 以上、コントラストは AA（4.5:1）以上
+   - 影は軽い立体感のみ。グラデーションや光沢は使わない
+   - ホバーは hover 可能な端末だけ（タッチで「ホバーが残る」のを防ぐ）
+   ============================================================ */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ── ボタン ──
+   .btn = 補助の操作（枠＋白地）。.btn-primary = 主操作（塗り）。1画面に主ボタンは1つ。
+   状態: 通常 / ホバー / 押下 / フォーカス / 選択中(aria-pressed) / 無効 / 処理中(aria-busy) */
+.btn {
+  --btn-bg: var(--surface-raised);
+  --btn-fg: var(--accent);
+  --btn-bd: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.6rem 1.4rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-decoration: none;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 2px solid var(--btn-bd);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 var(--btn-bd), 0 4px 8px var(--shadow-raised);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.12s, color 0.12s, box-shadow 0.12s, transform 0.12s;
+}
+.btn-primary {
+  --btn-bg: var(--accent);
+  --btn-fg: var(--paper);
+  --btn-bd: var(--accent);
+}
+@media (hover: hover) {
+  .btn:hover { --btn-bg: var(--accent-pale); box-shadow: 0 3px 0 var(--btn-bd), 0 6px 10px var(--shadow-raised); transform: translateY(-1px); }
+  .btn-primary:hover { --btn-bg: var(--ink); --btn-fg: var(--paper); --btn-bd: var(--ink); }
+}
+/* 押下: 沈み込む（影が消え、面が下がる）。クリックに即座に反応を返す */
+.btn:active { transform: translateY(2px); box-shadow: inset 0 3px 4px var(--shadow-raised); --btn-bg: var(--paper-mid); }
+.btn-primary:active { --btn-bg: var(--ink); --btn-bd: var(--ink); box-shadow: inset 0 3px 5px rgba(0,0,0,0.35); }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* 選択中: 色に頼らず、内側の影と ✓ でも示す */
+.btn[aria-pressed="true"], .btn.is-selected { --btn-bg: var(--accent-pale); --btn-fg: var(--accent); --btn-bd: var(--accent); box-shadow: inset 0 3px 4px var(--shadow-raised); transform: translateY(1px); }
+.btn[aria-pressed="true"]::before, .btn.is-selected::before { content: "✓"; font-weight: 700; }
+/* 無効: 破線の枠・影なし・淡い面（押せないことを形で示す） */
+.btn:disabled, .btn[aria-disabled="true"] {
+  --btn-bg: var(--paper-mid); --btn-fg: var(--ink-light); --btn-bd: var(--paper-dark);
+  border-style: dashed; box-shadow: none; transform: none; cursor: not-allowed;
+}
+/* 処理中: 進捗を示す輪を出し、二重押しを防ぐ */
+.btn[aria-busy="true"] { cursor: progress; pointer-events: none; }
+.btn[aria-busy="true"]::after {
+  content: ""; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; animation: btn-spin 0.8s linear infinite;
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+/* 完了・失敗のメッセージは文字と記号で示す（色だけにしない） */
+.btn.is-done { --btn-bg: var(--accent-pale); --btn-fg: var(--accent); }
+.btn.is-error { --btn-bd: var(--danger); --btn-fg: var(--danger); border-style: dashed; }
+
+/* ── 入力欄 ──
+   枠で囲み、内側に影を付けて「入力できる場所」と分かるようにする。ラベルは常に表示。 */
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field-label { font-size: 1rem; font-weight: 700; color: var(--ink); }
+.field-hint { font-size: 0.9rem; color: var(--ink-light); }
+.field-error { display: flex; gap: 0.4rem; font-size: 0.95rem; font-weight: 700; color: var(--danger); }
+.field-error::before { content: "⚠"; }
+.input, .select, .textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  font-family: inherit;
+  font-size: 1rem;           /* 16px 未満だと iOS が拡大表示する */
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 2px solid var(--field-border);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 3px var(--shadow-raised);
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.textarea { min-height: 7.5rem; resize: vertical; }
+.input::placeholder, .textarea::placeholder { color: var(--ink-light); opacity: 1; }
+@media (hover: hover) { .input:hover, .select:hover, .textarea:hover { border-color: var(--ink); } }
+.input:focus, .select:focus, .textarea:focus {
+  outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--accent);
+}
+.input[readonly], .textarea[readonly] { background: var(--paper-mid); border-style: dotted; box-shadow: none; }
+.input:disabled, .select:disabled, .textarea:disabled {
+  background: var(--paper-mid); color: var(--ink-light); border-style: dashed; box-shadow: none; cursor: not-allowed;
+}
+.input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"] {
+  border-color: var(--danger); background: var(--danger-pale);
+}
+
+/* ── カード ──
+   枠線と背景の差で領域を区切り、見出しでまとまりを示す。
+   操作できるカード（.card-link。a か button）は、状態を全て持つ。 */
+.card {
+  display: block;
+  padding: 1.4rem 1.5rem;
+  color: inherit;
+  text-decoration: none;
+  background: var(--surface-raised);
+  border: 1px solid var(--paper-dark);
+  border-radius: 8px;
+  box-shadow: 0 1px 0 var(--paper-dark), 0 4px 10px var(--shadow-raised);
+}
+.card-link {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.12s, box-shadow 0.12s, transform 0.12s, background-color 0.12s;
+}
+@media (hover: hover) {
+  .card-link:hover { border-color: var(--accent); box-shadow: 0 2px 0 var(--accent), 0 8px 16px var(--shadow-raised); transform: translateY(-2px); }
+}
+.card-link:active { transform: translateY(1px); box-shadow: inset 0 2px 4px var(--shadow-raised); background: var(--paper-mid); }
+.card-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* 選択中: 太い左の帯と背景で示す（色だけにしない） */
+.card-link[aria-current="true"], .card-link[aria-selected="true"], .card-link.is-selected {
+  border-color: var(--accent); border-left-width: 6px; background: var(--accent-pale);
+}
+.card-link[aria-disabled="true"], .card-link:disabled {
+  border-style: dashed; background: var(--paper-mid); color: var(--ink-light); box-shadow: none; transform: none; cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card-link, .input, .select, .textarea { transition: none; }
+  .btn:hover, .card-link:hover { transform: none; }
+  .btn[aria-busy="true"]::after { animation: none; }
+}
