@@ -49,7 +49,9 @@
     if (!themeBtn) return;
     function applyTheme(theme){
       root.setAttribute('data-theme', theme);
-      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'ライトモードに切り替え' : 'ダークモードに切り替え');
+      var label = theme === 'dark' ? 'ライトモードに切り替え' : 'ダークモードに切り替え';
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label); /* アイコンだけのボタンにツールチップを付ける */
       syncThemeColor(theme);
     }
     applyTheme(currentTheme());
