@@ -190,9 +190,11 @@
   min-height: 44px;
   min-width: 44px;
   padding: 0.6rem 1.4rem;
-  font-family: inherit;
+  /* 親の書体を引き継がない（明朝体の段落の中でもゴシック体で揃える）。
+     読み込んでいる Noto Sans JP は 300〜500 なので、擬似太字を避けて 500 にする */
+  font-family: 'Noto Sans JP', sans-serif;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.03em;
   text-align: center;
@@ -250,7 +252,7 @@
   width: 100%;
   min-height: 44px;
   padding: 0.6rem 0.8rem;
-  font-family: inherit;
+  font-family: 'Noto Sans JP', sans-serif;
   font-size: 1rem;           /* 16px 未満だと iOS が拡大表示する */
   line-height: 1.5;
   color: var(--ink);
