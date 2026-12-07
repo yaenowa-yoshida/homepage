@@ -190,14 +190,15 @@
   min-height: 44px;
   min-width: 44px;
   padding: 0.6rem 1.4rem;
-  /* 親の書体を引き継がない（明朝体の段落の中でもゴシック体で揃える）。
-     読み込んでいる Noto Sans JP は 300〜500 なので、擬似太字を避けて 500 にする */
-  font-family: 'Noto Sans JP', sans-serif;
+  /* 親の書体を引き継がず、サイトの雰囲気に合う明朝体で揃える。
+     読み込んでいる Shippori Mincho は 400〜600 なので、擬似太字を避けて 600 にする */
+  font-family: 'Shippori Mincho', serif;
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.03em;
   text-align: center;
+  text-wrap: balance; /* 折り返すときは行の長さを揃え、矢印だけが次の行に落ちないようにする */
   text-decoration: none;
   color: var(--btn-fg);
   background: var(--btn-bg);
