@@ -258,25 +258,12 @@
   <div class="biz-section reveal">
     <h2>AIを活用した受け入れテストの自動化</h2>
     <p class="biz-lead">受け入れテストに生成AIを組み込む進め方にも対応します。AI（Claude Code）がテスト用のスクリプトを書き、人がブラウザで流し、AIが結果を判定してチェックシートに記録する、という役割の分け方です。お客様の環境に新しいツールを導入せずに始められます（仕様書やデータを生成AIに渡す範囲は、事前にお客様と取り決めます）。決まった手順をくり返す回帰テストや、結果を全件で照合する確認に向いています。見た目の確認や無人での定期実行には向かないため、その部分は別の方法と組み合わせます。</p>
-    <figure class="biz-fig">
-      <svg viewBox="0 0 360 262" role="img" aria-labelledby="fig2-t">
-        <title id="fig2-t">受け入れテストでの AI と人の役割の分け方</title>
-        <rect fill="none" stroke="currentColor" class="fig-box" x="20" y="10" width="320" height="60" rx="8"/>
-        <rect fill="currentColor" class="fig-fill" x="32" y="28" width="44" height="24" rx="12"/>
-        <text fill="#fff" font-size="13" class="fig-tw" x="54" y="45" text-anchor="middle">AI</text>
-        <text fill="currentColor" font-size="14" class="fig-t" x="90" y="45">テスト用のスクリプトを書く</text>
-        <path fill="none" stroke="currentColor" class="fig-line" d="M180 70V90"/><path fill="currentColor" class="fig-head" d="M174 88h12l-6 8z"/>
-        <rect fill="none" stroke="currentColor" class="fig-box" x="20" y="98" width="320" height="60" rx="8"/>
-        <rect fill="none" stroke="currentColor" class="fig-box" x="32" y="116" width="44" height="24" rx="12" style="stroke:var(--accent)"/>
-        <text fill="currentColor" font-size="12" class="fig-ta" x="54" y="133" text-anchor="middle" style="font-size:13px">人</text>
-        <text fill="currentColor" font-size="14" class="fig-t" x="90" y="133">ブラウザで流す</text>
-        <path fill="none" stroke="currentColor" class="fig-line" d="M180 158V178"/><path fill="currentColor" class="fig-head" d="M174 176h12l-6 8z"/>
-        <rect fill="none" stroke="currentColor" class="fig-box" x="20" y="186" width="320" height="66" rx="8"/>
-        <rect fill="currentColor" class="fig-fill" x="32" y="207" width="44" height="24" rx="12"/>
-        <text fill="#fff" font-size="13" class="fig-tw" x="54" y="224" text-anchor="middle">AI</text>
-        <text fill="currentColor" font-size="14" class="fig-t" x="90" y="214">結果を判定し、</text>
-        <text fill="currentColor" font-size="14" class="fig-t" x="90" y="234">チェックシートに記録する</text>
-      </svg>
+    <figure class="biz-fig biz-flow-fig">
+      <ol class="biz-flow" aria-label="受け入れテストでの AI と人の役割の分け方">
+        <li class="biz-flow-step"><span class="biz-flow-who is-ai">AI</span><span class="biz-flow-text">テスト用のスクリプトを書く</span></li>
+        <li class="biz-flow-step"><span class="biz-flow-who">人</span><span class="biz-flow-text">ブラウザで流す</span></li>
+        <li class="biz-flow-step"><span class="biz-flow-who is-ai">AI</span><span class="biz-flow-text">結果を判定し、<wbr>チェックシートに記録する</span></li>
+      </ol>
       <figcaption>AI（Claude Code）が書き、人が流し、AIが判定して記録します。決まった手順をくり返す確認に向いた進め方です。</figcaption>
     </figure>
     <p class="biz-note">この進め方は、技術コミュニティでの登壇でも紹介しています（<a href="https://presentations.yaenowa.co.jp/" target="_blank" rel="noopener" class="text-link">登壇実績のページ</a>の2026年11月の資料）。資料の数値・料金は発表時点の一例で、効果や費用を保証するものではありません。</p>

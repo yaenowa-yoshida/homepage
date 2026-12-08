@@ -1110,6 +1110,58 @@
      属性内の var() は解決できない環境があるため、塗りと線はクラスで指定する。 */
   .biz-fig { margin: 2rem auto 0; max-width: 360px; }
   .biz-fig svg { display: block; width: 100%; height: auto; }
+
+  /* 役割分担の流れ（HTML）。広い画面では横並び、狭い画面では縦並び。文字は実テキストなので 16px。
+     矢印は CSS の疑似要素（読み上げ対象にしない） */
+  .biz-flow-fig { max-width: none; }
+  .biz-flow { list-style: none; display: flex; flex-direction: column; gap: 2rem; margin: 0; padding: 0; counter-reset: none; }
+  .biz-flow-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.1rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--paper-dark);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px var(--shadow-raised);
+  }
+  .biz-flow-step + .biz-flow-step::before {
+    content: "▼";
+    content: "▼" / "";
+    position: absolute;
+    top: -1.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--ink-light);
+    font-size: 1rem;
+    line-height: 1;
+  }
+  .biz-flow-who {
+    flex: none;
+    min-width: 2.8rem;
+    padding: 0.1rem 0.7rem;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--surface-raised);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+  }
+  .biz-flow-who.is-ai { color: var(--paper); background: var(--accent); }
+  .biz-flow-text { font-size: 1rem; line-height: 1.6; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+  @media (min-width: 960px) {
+    .biz-flow { flex-direction: row; gap: 2.4rem; }
+    .biz-flow-step { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: flex-start; text-align: center; gap: 0.7rem; padding: 1.2rem 1rem; }
+    .biz-flow-step + .biz-flow-step::before {
+      content: "▶";
+      content: "▶" / "";
+      top: 50%;
+      left: -1.7rem;
+      transform: translateY(-50%);
+    }
+  }
   .biz-fig figcaption { margin-top: 0.8rem; font-size: 1rem; color: var(--ink-light); line-height: 1.8; text-align: center; text-wrap: balance; }
   .fig-box { fill: var(--surface-raised); stroke: var(--paper-dark); stroke-width: 1; }
   .fig-key { fill: var(--surface-raised); stroke: var(--accent); stroke-width: 1.5; }
