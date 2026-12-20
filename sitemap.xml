@@ -9,14 +9,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <!-- トップ -->
-  <url><loc>https://yaenowa.co.jp/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://yaenowa.co.jp/</loc><lastmod>2026-12-20</lastmod></url>
 
   <!-- 事業内容（入口＋4本柱） -->
   <url><loc>https://yaenowa.co.jp/business/</loc><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://yaenowa.co.jp/business/requirements</loc><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://yaenowa.co.jp/business/introduction</loc><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://yaenowa.co.jp/business/ai</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://yaenowa.co.jp/business/app</loc><lastmod>2026-10-17</lastmod></url>
+  <url><loc>https://yaenowa.co.jp/business/app</loc><lastmod>2026-12-20</lastmod></url>
 
   <!-- 会社案内 -->
   <url><loc>https://yaenowa.co.jp/about</loc><lastmod>2026-12-06</lastmod></url>
