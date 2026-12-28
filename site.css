@@ -1039,6 +1039,7 @@
   }
   .biz-section { margin-top: 4.5rem; }
   .biz-section h2 {
+    text-wrap: balance; /* 狭い幅で、見出しの末尾の1文字だけが次の行に落ちないようにする */
     font-family: 'Zen Old Mincho', serif;
     font-weight: 400;
     font-size: 1.3rem;
@@ -1256,40 +1257,59 @@
   }
   .biz-symptom-link:hover { text-decoration-color: var(--accent-gold); }
   .biz-symptom-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  /* 4事業の関係（「決める」を土台に3つが乗る） */
-  .biz-map { margin-top: 1.6rem; }
-  .biz-map-card {
+  /* 相談後の進み方（3つのフェーズ）。広い画面は横3列、狭い画面は縦。矢印は CSS の疑似要素（読み上げ対象外）。
+     4つの事業はフェーズと1対1ではないので、事業はフェーズごとのリンクで示し、重なりを同じ事業名の再掲で見せる */
+  .biz-phases { list-style: none; display: flex; flex-direction: column; gap: 2.2rem; margin: 1.6rem 0 0; padding: 0; }
+  .biz-phase {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
     padding: 1.3rem 1.4rem;
-    border: 0.5px solid var(--paper-dark);
     background: var(--paper);
+    border: 1px solid var(--paper-dark);
+    border-radius: 6px;
   }
-  .biz-map-base { border-color: var(--sakura-mid); }
-  .biz-map-role {
-    font-family: 'Zen Old Mincho', serif;
-    font-size: 1rem;
-    letter-spacing: 0.16em;
-    color: var(--accent-gold);
-    margin-bottom: 0.35rem;
+  .biz-phase:first-child { border-color: var(--sakura-mid); }
+  .biz-phase + .biz-phase::before {
+    content: "▼";
+    content: "▼" / "";
+    position: absolute;
+    top: -1.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--ink-light);
+    line-height: 1;
   }
-  .biz-map-name {
-    font-family: 'Shippori Mincho', serif;
-    font-size: 1rem;
-    letter-spacing: 0.04em;
-    color: var(--ink);
-    margin-bottom: 0.55rem;
+  .biz-phase-label { display: block; font-size: 0.8125rem; letter-spacing: 0.16em; color: var(--accent-gold); font-weight: 500; }
+  .biz-phase-name { font-family: 'Shippori Mincho', serif; font-size: 1.35rem; font-weight: 500; letter-spacing: 0.08em; line-height: 1.5; color: var(--ink); }
+  .biz-phase-desc { font-size: 1rem; color: var(--ink-mid); line-height: 1.9; }
+  .biz-phase-rel { margin-top: auto; padding-top: 0.6rem; font-size: 0.8125rem; color: var(--ink-light); }
+  .biz-phase-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
+  .biz-phase-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.3rem 1rem;
+    font-size: 0.95rem;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--paper-dark);
+    border-radius: 999px;
+    transition: border-color 0.12s, background-color 0.12s;
   }
-  .biz-map-desc { font-size: 1rem; color: var(--ink-mid); line-height: 1.9; }
-  /* 土台と3領域をつなぐ縦線（装飾） */
-  .biz-map-conn {
-    width: 0.5px;
-    height: 2.2rem;
-    margin: 0 auto;
-    background: var(--accent-gold);
-  }
-  .biz-map-row {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  .biz-phase-links a:hover { border-color: var(--accent); background: var(--accent-pale); }
+  .biz-phase-links a:active { background: var(--paper-mid); }
+  @media (min-width: 880px) {
+    .biz-phases { flex-direction: row; gap: 2.6rem; }
+    .biz-phase { flex: 1 1 0; min-width: 0; }
+    .biz-phase + .biz-phase::before {
+      content: "▶";
+      content: "▶" / "";
+      top: 2.2rem;
+      left: -1.9rem;
+      transform: none;
+    }
   }
 
   /* ── FOOTER ── */
